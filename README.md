@@ -1,5 +1,8 @@
 # `physics-invariant-guard` (`physguard`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25079708.svg)](https://doi.org/10.5281/zenodo.25079708)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > **Exit Code 0 is a Lie. / 종료 코드 0은 거짓말이다.**
 > Deterministic, zero-LLM boundary verification middleware that intercepts **Exit Code 0 Silent Failures** in AI agents and numerical/solver pipelines in **~0.20–0.24 ms** (`v0.3.1`) and **0.04~0.05 ms** (`v0.4.0` structural kernel PoC).
 >
@@ -127,6 +130,7 @@ We explicitly document the methodological limitations of our current evaluation 
 
 ## Documentation & Audit Trail / 문서 색인
 
+- **Zenodo Preprint & Artifact Archive (DOI):** [https://doi.org/10.5281/zenodo.25079708](https://doi.org/10.5281/zenodo.25079708)
 - **Final Project Audit:** [docs/final_project_audit.md](docs/final_project_audit.md)
 - **Unified Theory:** [docs/unified_theory.md](docs/unified_theory.md)
 - **Root-of-Root Analysis:** [docs/root_of_root_analysis.md](docs/root_of_root_analysis.md)

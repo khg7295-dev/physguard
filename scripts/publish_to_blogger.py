@@ -40,6 +40,7 @@ FIG3_URL = "https://raw.githubusercontent.com/khg7295-dev/physguard/main/docs/fi
 REPO_URL = "https://github.com/khg7295-dev/physguard"
 RELEASE_URL = "https://github.com/khg7295-dev/physguard/releases/tag/v0.3.1"
 PREPRINT_URL = "https://github.com/khg7295-dev/physguard/blob/main/paper/physguard_preprint.md"
+ZENODO_DOI_URL = "https://doi.org/10.5281/zenodo.25079708"
 
 
 def get_blogger_service():
@@ -111,7 +112,8 @@ def build_post_html() -> str:
 <p>
   <a href="{REPO_URL}" target="_blank" rel="noopener"><strong>GitHub Repository (physguard v0.3.1)</strong></a> &nbsp;|&nbsp;
   <a href="{RELEASE_URL}" target="_blank" rel="noopener"><strong>Release v0.3.1</strong></a> &nbsp;|&nbsp;
-  <a href="{PREPRINT_URL}" target="_blank" rel="noopener"><strong>Preprint Manuscript (Markdown)</strong></a>
+  <a href="{ZENODO_DOI_URL}" target="_blank" rel="noopener"><strong>Zenodo DOI: 10.5281/zenodo.25079708</strong></a> &nbsp;|&nbsp;
+  <a href="{PREPRINT_URL}" target="_blank" rel="noopener"><strong>Preprint (Markdown)</strong></a>
 </p>
 
 <h2>1. The Problem: Why Smarter LLMs Can Make Silent Failures Worse</h2>
@@ -208,13 +210,14 @@ python experiments/v04_kernel_poc.py</code></pre>
 </ul>
 
 <hr />
-<p><strong>Explore the code, audit trail, and full preprint:</strong> <a href="{REPO_URL}" target="_blank" rel="noopener">{REPO_URL}</a> (MIT License, Copyright &copy; 2026 Hyeongi Kim).</p>
+<p><strong>Explore the code, Zenodo archive, and full preprint:</strong> <a href="{REPO_URL}" target="_blank" rel="noopener">{REPO_URL}</a> &nbsp;|&nbsp; <a href="{ZENODO_DOI_URL}" target="_blank" rel="noopener">{ZENODO_DOI_URL}</a> (MIT License, Copyright &copy; 2026 Hyeongi Kim).</p>
 """.strip()
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Publish physguard post to OnePrompt Build via Blogger API v3.")
+    parser = argparse.ArgumentParser(description="Publish or update physguard post on OnePrompt Build via Blogger API v3.")
     parser.add_argument("--draft", action="store_true", help="Save as draft instead of publishing live.")
+    parser.add_argument("--update-post-id", default="", help="Patch an existing Blogger postId in place.")
     args = parser.parse_args()
 
     service = get_blogger_service()
@@ -226,7 +229,10 @@ def main() -> None:
         "labels": POST_LABELS,
         "content": build_post_html(),
     }
-    post = service.posts().insert(blogId=blog_id, body=body, isDraft=args.draft).execute()
+    if args.update_post_id:
+        post = service.posts().patch(blogId=blog_id, postId=args.update_post_id, body=body).execute()
+    else:
+        post = service.posts().insert(blogId=blog_id, body=body, isDraft=args.draft).execute()
     print(f"BLOG_NAME={blog_name}")
     print(f"BLOG_ID={blog_id}")
     print(f"POST_ID={post.get('id')}")

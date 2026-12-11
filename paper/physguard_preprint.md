@@ -3,6 +3,7 @@
 **Hyeongi Kim**
 Department of Mechanical Engineering, Smart Manufacturing Convergence
 National Changwon University, Republic of Korea
+**DOI:** [10.5281/zenodo.25079708](https://doi.org/10.5281/zenodo.25079708)
 
 ---
 
@@ -206,7 +207,7 @@ To maintain rigorous empirical transparency, we classify the limitations of this
 
 ### Reproducibility & Artifact Availability
 
-All code, unit/literature tests, holdout evaluation logs, and PoC scripts are archived in the `physguard` repository (`v0.3.1` release tag):
+All code, unit/literature tests, holdout evaluation logs, and PoC scripts are archived in the `physguard` repository (`v0.3.1` release tag) and permanently archived on Zenodo ([https://doi.org/10.5281/zenodo.25079708](https://doi.org/10.5281/zenodo.25079708)):
 - **Core Middleware & Tests:** `src/physguard/`, `tests/`, `benchmarks/external_lit/` (`pytest -v` → 55 passed)
 - **Immutable Holdout Logs:** `benchmarks/noise_fuzz/ab_eval_v030_holdout.json` (SHA-256 `87FD0C0E6CA187EC…`) and `benchmarks/noise_fuzz/ab_eval_v031_holdout7777.json` (SHA-256 `5E3202022D208F80…`)
 - **Structural Kernel PoC:** `experiments/v04_kernel_poc.py`
