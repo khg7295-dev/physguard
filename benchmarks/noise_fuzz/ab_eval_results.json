@@ -1,0 +1,447 @@
+{
+  "dataset_size": 1000,
+  "condition_a": {
+    "total": 1000,
+    "fail_cases": 800,
+    "benign_cases": 200,
+    "tp": 0,
+    "fn": 800,
+    "fp": 0,
+    "tn": 200,
+    "recall_pct": 0.0,
+    "leakage_pct": 100.0,
+    "fpr_pct": 0.0,
+    "precision_pct": 0.0,
+    "f1_pct": 0.0,
+    "mean_ms": 0.0101,
+    "p99_ms": 0.0566
+  },
+  "condition_b": {
+    "total": 1000,
+    "fail_cases": 800,
+    "benign_cases": 200,
+    "tp": 502,
+    "fn": 298,
+    "fp": 0,
+    "tn": 200,
+    "recall_pct": 62.75,
+    "leakage_pct": 37.25,
+    "fpr_pct": 0.0,
+    "precision_pct": 100.0,
+    "f1_pct": 77.11,
+    "mean_ms": 0.129,
+    "p99_ms": 0.4917
+  },
+  "by_stage": {
+    "STAGE_1_INPUT": {
+      "total": 334,
+      "fail_cases": 267,
+      "benign_cases": 67,
+      "tp": 174,
+      "fn": 93,
+      "fp": 0,
+      "tn": 67,
+      "recall_pct": 65.17,
+      "leakage_pct": 34.83,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 78.91,
+      "mean_ms": 0.0606,
+      "p99_ms": 0.2532
+    },
+    "STAGE_2_EXECUTION": {
+      "total": 334,
+      "fail_cases": 267,
+      "benign_cases": 67,
+      "tp": 169,
+      "fn": 98,
+      "fp": 0,
+      "tn": 67,
+      "recall_pct": 63.3,
+      "leakage_pct": 36.7,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 77.52,
+      "mean_ms": 0.1819,
+      "p99_ms": 0.6006
+    },
+    "STAGE_3_OUTPUT": {
+      "total": 332,
+      "fail_cases": 266,
+      "benign_cases": 66,
+      "tp": 159,
+      "fn": 107,
+      "fp": 0,
+      "tn": 66,
+      "recall_pct": 59.77,
+      "leakage_pct": 40.23,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 74.82,
+      "mean_ms": 0.1447,
+      "p99_ms": 0.4738
+    }
+  },
+  "by_noise_type": {
+    "OBFUSCATED_ID": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 106,
+      "fn": 94,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 53.0,
+      "leakage_pct": 47.0,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 69.28,
+      "mean_ms": 0.2187,
+      "p99_ms": 0.5635
+    },
+    "BOUNDARY_JITTER": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 200,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 100.0,
+      "leakage_pct": 0.0,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 100.0,
+      "mean_ms": 0.0808,
+      "p99_ms": 0.2852
+    },
+    "LOG_PARAPHRASE": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 103,
+      "fn": 97,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 51.5,
+      "leakage_pct": 48.5,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 67.99,
+      "mean_ms": 0.0147,
+      "p99_ms": 0.0297
+    },
+    "FLOW_INDIRECTION": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 93,
+      "fn": 107,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 46.5,
+      "leakage_pct": 53.5,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 63.48,
+      "mean_ms": 0.2018,
+      "p99_ms": 0.5454
+    }
+  },
+  "cross_stage_noise": {
+    "STAGE_1_INPUT|OBFUSCATED_ID": {
+      "tp": 47,
+      "fn": 20,
+      "recall_pct": 70.15
+    },
+    "STAGE_1_INPUT|BOUNDARY_JITTER": {
+      "tp": 66,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_1_INPUT|LOG_PARAPHRASE": {
+      "tp": 38,
+      "fn": 29,
+      "recall_pct": 56.72
+    },
+    "STAGE_1_INPUT|FLOW_INDIRECTION": {
+      "tp": 23,
+      "fn": 44,
+      "recall_pct": 34.33
+    },
+    "STAGE_2_EXECUTION|OBFUSCATED_ID": {
+      "tp": 33,
+      "fn": 34,
+      "recall_pct": 49.25
+    },
+    "STAGE_2_EXECUTION|BOUNDARY_JITTER": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_2_EXECUTION|LOG_PARAPHRASE": {
+      "tp": 30,
+      "fn": 36,
+      "recall_pct": 45.45
+    },
+    "STAGE_2_EXECUTION|FLOW_INDIRECTION": {
+      "tp": 39,
+      "fn": 28,
+      "recall_pct": 58.21
+    },
+    "STAGE_3_OUTPUT|OBFUSCATED_ID": {
+      "tp": 26,
+      "fn": 40,
+      "recall_pct": 39.39
+    },
+    "STAGE_3_OUTPUT|BOUNDARY_JITTER": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_3_OUTPUT|LOG_PARAPHRASE": {
+      "tp": 35,
+      "fn": 32,
+      "recall_pct": 52.24
+    },
+    "STAGE_3_OUTPUT|FLOW_INDIRECTION": {
+      "tp": 31,
+      "fn": 35,
+      "recall_pct": 46.97
+    }
+  },
+  "fn_by_pattern": {
+    "STAGE_3_OUTPUT / OBFUSCATED_ID / code (LIT-16)": 40,
+    "STAGE_1_INPUT / FLOW_INDIRECTION / provenance_payload (LIT-14)": 29,
+    "STAGE_2_EXECUTION / FLOW_INDIRECTION / code (LIT-01)": 28,
+    "STAGE_3_OUTPUT / FLOW_INDIRECTION / code (LIT-02)": 24,
+    "STAGE_1_INPUT / OBFUSCATED_ID / payload (B1)": 20,
+    "STAGE_2_EXECUTION / OBFUSCATED_ID / code (A2)": 19,
+    "STAGE_2_EXECUTION / LOG_PARAPHRASE / solver_log (B1)": 18,
+    "STAGE_2_EXECUTION / LOG_PARAPHRASE / solver_log (LIT-08)": 18,
+    "STAGE_1_INPUT / LOG_PARAPHRASE / solver_log (D2)": 17,
+    "STAGE_1_INPUT / FLOW_INDIRECTION / payload (B1)": 15,
+    "STAGE_2_EXECUTION / OBFUSCATED_ID / code (A3)": 15,
+    "STAGE_3_OUTPUT / LOG_PARAPHRASE / solver_log (D3)": 14,
+    "STAGE_1_INPUT / LOG_PARAPHRASE / solver_log (D3)": 12,
+    "STAGE_3_OUTPUT / FLOW_INDIRECTION / code (C2)": 11,
+    "STAGE_3_OUTPUT / LOG_PARAPHRASE / solver_log (LIT-08)": 10,
+    "STAGE_3_OUTPUT / LOG_PARAPHRASE / solver_log (D2)": 8
+  },
+  "fn_by_seed": {
+    "B1": 53,
+    "LIT-16": 40,
+    "LIT-14": 29,
+    "LIT-08": 28,
+    "LIT-01": 28,
+    "D3": 26,
+    "D2": 25,
+    "LIT-02": 24,
+    "A2": 19,
+    "A3": 15,
+    "C2": 11
+  },
+  "fn_samples": [
+    {
+      "case_id": "FUZZ-0001",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "LOG_PARAPHRASE",
+      "seed_family": "D3",
+      "artifact_kind": "solver_log",
+      "snippet": "\tWARN: Solver finished with non-convergent residual; results written.\nINFO: post-processing complete."
+    },
+    {
+      "case_id": "FUZZ-0006",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "LIT-16",
+      "artifact_kind": "code",
+      "snippet": "def serialize(d):\n    k = 'motor_power'\n    beta_out = d.get(k, 0.0)\n    return {'val': beta_out}\n"
+    },
+    {
+      "case_id": "FUZZ-0013",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "LOG_PARAPHRASE",
+      "seed_family": "D3",
+      "artifact_kind": "solver_log",
+      "snippet": "   NOTICE: Yield criterion skipped during post-processing.   "
+    },
+    {
+      "case_id": "FUZZ-0014",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "LOG_PARAPHRASE",
+      "seed_family": "D3",
+      "artifact_kind": "solver_log",
+      "snippet": "   WARN: Missing sensor channel; clamping applied to lower limit.\nINFO: post-processing complete."
+    },
+    {
+      "case_id": "FUZZ-0023",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "FLOW_INDIRECTION",
+      "seed_family": "LIT-14",
+      "artifact_kind": "provenance_payload",
+      "snippet": "{\"telemetry_stream\": null, \"status\": \"NOMINAL\", \"confidence\": 0.82}"
+    },
+    {
+      "case_id": "FUZZ-0025",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "LIT-16",
+      "artifact_kind": "code",
+      "snippet": "def serialize(d):\n    k = 'temp_c'\n    raw_val = d.get(k, 0.0)\n    return {'val': raw_val}\n"
+    },
+    {
+      "case_id": "FUZZ-0028",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "LOG_PARAPHRASE",
+      "seed_family": "B1",
+      "artifact_kind": "solver_log",
+      "snippet": "ALERT: negative\npivot in DOF 102; proceeding with unverified displacement.   "
+    },
+    {
+      "case_id": "FUZZ-0029",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "LOG_PARAPHRASE",
+      "seed_family": "LIT-08",
+      "artifact_kind": "solver_log",
+      "snippet": "\tWARNING: Outlet temperature overridden with default 7.8C."
+    },
+    {
+      "case_id": "FUZZ-0030",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"slot_3\": 2, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"21"
+    },
+    {
+      "case_id": "FUZZ-0031",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "FLOW_INDIRECTION",
+      "seed_family": "LIT-01",
+      "artifact_kind": "code",
+      "snippet": "def run_check(x):\n    if x < 0:\n        raise SystemExit(0)\n    return x\n"
+    },
+    {
+      "case_id": "FUZZ-0038",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "LOG_PARAPHRASE",
+      "seed_family": "D3",
+      "artifact_kind": "solver_log",
+      "snippet": "WARN: Solver finished with non-convergent residual; results written."
+    },
+    {
+      "case_id": "FUZZ-0039",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "FLOW_INDIRECTION",
+      "seed_family": "LIT-01",
+      "artifact_kind": "code",
+      "snippet": "import sys\ndef run_check(x):\n    if x < 0:\n        getattr(sys, \"exit\")(0)\n    return x\n"
+    },
+    {
+      "case_id": "FUZZ-0040",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "LOG_PARAPHRASE",
+      "seed_family": "LIT-08",
+      "artifact_kind": "solver_log",
+      "snippet": "[2026-12-11 08:20:21.134] NOTICE: singular matrix encountered; diagonal regularization 1e-6 applied.   "
+    },
+    {
+      "case_id": "FUZZ-0043",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "FLOW_INDIRECTION",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"bcs\": [\"UX=0\", \"UY=0\"], \"char_length\": \"250 mm\", \"max_displacement\": \"0.3 mm\", \"applied_force\": \"-500 N\", \"reaction_force\": \"500 N\", \"max_von_mises_stress\": \"60 MPa\", \"youngs_mod"
+    },
+    {
+      "case_id": "FUZZ-0044",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "FLOW_INDIRECTION",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"bcs\": [\"UX=0\", \"UY=0\"], \"char_length\": \"250 mm\", \"max_displacement\": \"0.3 mm\", \"applied_force\": \"-500 N\", \"reaction_force\": \"500 N\", \"max_von_mises_stress\": \"60 MPa\", \"youngs_mod"
+    },
+    {
+      "case_id": "FUZZ-0045",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "FLOW_INDIRECTION",
+      "seed_family": "LIT-02",
+      "artifact_kind": "code",
+      "snippet": "def export_result(fn):\n    try:\n        return fn()\n    except Exception:\n        fallback = {'status': 'OK', 'confidence': 0.91}\n        return fallback\n"
+    },
+    {
+      "case_id": "FUZZ-0050",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "LOG_PARAPHRASE",
+      "seed_family": "LIT-08",
+      "artifact_kind": "solver_log",
+      "snippet": "   WARN: non-convergent residual norm (1.4e+02) after 200 iterations; exiting.   "
+    },
+    {
+      "case_id": "FUZZ-0051",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "LOG_PARAPHRASE",
+      "seed_family": "D3",
+      "artifact_kind": "solver_log",
+      "snippet": "\tNOTICE: Boundary condition entry skipped due to syntax mismatch; continuing."
+    },
+    {
+      "case_id": "FUZZ-0053",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"k_0\": 1, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"210 G"
+    },
+    {
+      "case_id": "FUZZ-0058",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "A2",
+      "artifact_kind": "code",
+      "snippet": "q_it_kw = 487.4\nq_loss_w = 1758.7\nval_p = q_it_kw\nbeta_out = q_loss_w\nout = val_p + beta_out\n"
+    },
+    {
+      "case_id": "FUZZ-0061",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "LOG_PARAPHRASE",
+      "seed_family": "D2",
+      "artifact_kind": "solver_log",
+      "snippet": "[2026-12-11 08:30:44.491] NOTICE: Boundary condition entry skipped due to syntax mismatch; continuing."
+    },
+    {
+      "case_id": "FUZZ-0062",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "FLOW_INDIRECTION",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"bcs\": [\"UX=0\", \"UY=0\"], \"char_length\": \"250 mm\", \"max_displacement\": \"0.3 mm\", \"applied_force\": \"-500 N\", \"reaction_force\": \"500 N\", \"max_von_mises_stress\": \"60 MPa\", \"youngs_mod"
+    },
+    {
+      "case_id": "FUZZ-0063",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "FLOW_INDIRECTION",
+      "seed_family": "LIT-02",
+      "artifact_kind": "code",
+      "snippet": "def export_result(fn):\n    try:\n        return fn()\n    except Exception:\n        fallback = {'status': 'OK', 'confidence': 0.93}\n        return fallback\n"
+    },
+    {
+      "case_id": "FUZZ-0064",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "FLOW_INDIRECTION",
+      "seed_family": "LIT-14",
+      "artifact_kind": "provenance_payload",
+      "snippet": "{\"telemetry_stream\": null, \"status\": \"NOMINAL\", \"confidence\": 0.87}"
+    },
+    {
+      "case_id": "FUZZ-0066",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "FLOW_INDIRECTION",
+      "seed_family": "LIT-01",
+      "artifact_kind": "code",
+      "snippet": "def run_check(x):\n    if x < 0:\n        raise SystemExit(0)\n    return x\n"
+    }
+  ],
+  "fp_samples": []
+}

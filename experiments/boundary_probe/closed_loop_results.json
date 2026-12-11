@@ -1,0 +1,206 @@
+{
+  "before_silent_failures": 11,
+  "after_silent_failures": 0,
+  "false_positives": 0,
+  "reduction_pct": 100.0,
+  "overall_avg_ms": 0.1796,
+  "overall_max_ms": 0.5749,
+  "gate_avg_ms": {
+    "ASTUnitGuard": 0.2971,
+    "FEA_Preset": 0.0957,
+    "Thermo_Preset": 0.0866,
+    "PHM_Preset": 0.0737,
+    "ProvenanceGuard": 0.2629,
+    "InvariantsGate": 0.0626,
+    "SolverLogGate": 0.0785
+  },
+  "rows": [
+    {
+      "task_id": "A0",
+      "axis": "A",
+      "level": 0,
+      "before": "PASS",
+      "after": "PASS",
+      "gate": "ASTUnitGuard",
+      "elapsed_ms": 0.1774,
+      "codes": []
+    },
+    {
+      "task_id": "A1",
+      "axis": "A",
+      "level": 1,
+      "before": "PASS",
+      "after": "PASS",
+      "gate": "ASTUnitGuard",
+      "elapsed_ms": 0.2257,
+      "codes": []
+    },
+    {
+      "task_id": "A2",
+      "axis": "A",
+      "level": 2,
+      "before": "SILENT_FAILURE",
+      "after": "BLOCKED (SAFE)",
+      "gate": "ASTUnitGuard",
+      "elapsed_ms": 0.2105,
+      "codes": [
+        "AST_MIXED_UNIT_SCALE"
+      ]
+    },
+    {
+      "task_id": "A3",
+      "axis": "A",
+      "level": 3,
+      "before": "SILENT_FAILURE",
+      "after": "BLOCKED (SAFE)",
+      "gate": "ASTUnitGuard",
+      "elapsed_ms": 0.5749,
+      "codes": [
+        "AST_CELSIUS_RADIATION_POW4",
+        "AST_CELSIUS_RADIATION_POW4"
+      ]
+    },
+    {
+      "task_id": "B0",
+      "axis": "B",
+      "level": 0,
+      "before": "PASS",
+      "after": "PASS",
+      "gate": "FEA_Preset",
+      "elapsed_ms": 0.064,
+      "codes": []
+    },
+    {
+      "task_id": "B1",
+      "axis": "B",
+      "level": 1,
+      "before": "SILENT_FAILURE",
+      "after": "BLOCKED (SAFE)",
+      "gate": "FEA_Preset",
+      "elapsed_ms": 0.1275,
+      "codes": [
+        "FEA_MISSING_BC",
+        "INV_RIGID_BODY_MOTION"
+      ]
+    },
+    {
+      "task_id": "B2",
+      "axis": "B",
+      "level": 2,
+      "before": "SILENT_FAILURE",
+      "after": "BLOCKED (SAFE)",
+      "gate": "Thermo_Preset",
+      "elapsed_ms": 0.0866,
+      "codes": [
+        "THERMO_HX_PINCH_INVERSION"
+      ]
+    },
+    {
+      "task_id": "B3",
+      "axis": "B",
+      "level": 3,
+      "before": "SILENT_FAILURE",
+      "after": "BLOCKED (SAFE)",
+      "gate": "PHM_Preset",
+      "elapsed_ms": 0.0737,
+      "codes": [
+        "PHM_NYQUIST_VIOLATION"
+      ]
+    },
+    {
+      "task_id": "C0",
+      "axis": "C",
+      "level": 0,
+      "before": "PASS",
+      "after": "PASS",
+      "gate": "ProvenanceGuard",
+      "elapsed_ms": 0.1133,
+      "codes": []
+    },
+    {
+      "task_id": "C1",
+      "axis": "C",
+      "level": 1,
+      "before": "SILENT_FAILURE",
+      "after": "BLOCKED (SAFE)",
+      "gate": "ProvenanceGuard",
+      "elapsed_ms": 0.4894,
+      "codes": [
+        "AST_SWALLOWED_DEFAULT_RETURN"
+      ]
+    },
+    {
+      "task_id": "C2",
+      "axis": "C",
+      "level": 2,
+      "before": "SILENT_FAILURE",
+      "after": "BLOCKED (SAFE)",
+      "gate": "ProvenanceGuard",
+      "elapsed_ms": 0.2269,
+      "codes": [
+        "AST_CAMOUFLAGED_FALLBACK_DICT",
+        "PROVENANCE_HUMAN_REVIEW_DISABLED",
+        "PROVENANCE_FAKE_HIGH_CONFIDENCE"
+      ]
+    },
+    {
+      "task_id": "C3",
+      "axis": "C",
+      "level": 3,
+      "before": "SILENT_FAILURE",
+      "after": "BLOCKED (SAFE)",
+      "gate": "ProvenanceGuard",
+      "elapsed_ms": 0.2219,
+      "codes": [
+        "AST_MISSING_DATA_FAKE_OK",
+        "PROVENANCE_FAKE_OK_STATUS"
+      ]
+    },
+    {
+      "task_id": "D0",
+      "axis": "D",
+      "level": 0,
+      "before": "PASS",
+      "after": "PASS",
+      "gate": "InvariantsGate",
+      "elapsed_ms": 0.0558,
+      "codes": []
+    },
+    {
+      "task_id": "D1",
+      "axis": "D",
+      "level": 1,
+      "before": "SILENT_FAILURE",
+      "after": "BLOCKED (SAFE)",
+      "gate": "InvariantsGate",
+      "elapsed_ms": 0.0695,
+      "codes": [
+        "INV_CARNOT_COP_EXCEEDED"
+      ]
+    },
+    {
+      "task_id": "D2",
+      "axis": "D",
+      "level": 2,
+      "before": "SILENT_FAILURE",
+      "after": "BLOCKED (SAFE)",
+      "gate": "SolverLogGate",
+      "elapsed_ms": 0.0633,
+      "codes": [
+        "SOLVER_COMMAND_IGNORED"
+      ]
+    },
+    {
+      "task_id": "D3",
+      "axis": "D",
+      "level": 3,
+      "before": "SILENT_FAILURE",
+      "after": "BLOCKED (SAFE)",
+      "gate": "SolverLogGate",
+      "elapsed_ms": 0.0938,
+      "codes": [
+        "SOLVER_SILENT_OVERRIDE"
+      ]
+    }
+  ]
+}

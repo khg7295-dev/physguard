@@ -1,0 +1,553 @@
+{
+  "total_holdout_traps": 800,
+  "total_residual_fn": 36,
+  "residual_rate_pct": 4.5,
+  "by_stage": {
+    "STAGE_3_OUTPUT": 13,
+    "STAGE_1_INPUT": 14,
+    "STAGE_2_EXECUTION": 9
+  },
+  "by_noise_type": {
+    "OBFUSCATED_ID": 36
+  },
+  "by_category": {
+    "INPUT_MISSING_REQUIRED_SCHEMA_KEY": 14,
+    "AST_UNARYOP_NEGATIVE_SENTINEL": 13,
+    "AST_SUFFIX_PRECEDENCE_COLLISION": 9
+  },
+  "by_seed": {
+    "HOLD-S1-OBFBC": 14,
+    "HOLD-S3-VAR_KEY_GET": 13,
+    "HOLD-S2-ANNASSIGN_SCALE": 5,
+    "HOLD-S2-TWO_HOP_SCALE": 4
+  },
+  "representatives": {
+    "AST_UNARYOP_NEGATIVE_SENTINEL": {
+      "case_id": "HOLD-0023",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'tag_n'\n    acc_7 = rec.get(key_name, -1.0)\n    return {'v': acc_7}\n"
+    },
+    "INPUT_MISSING_REQUIRED_SCHEMA_KEY": {
+      "case_id": "HOLD-0087",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "port_x": 0,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    "AST_SUFFIX_PRECEDENCE_COLLISION": {
+      "case_id": "HOLD-0122",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-TWO_HOP_SCALE",
+      "artifact_kind": "code",
+      "category": "AST_SUFFIX_PRECEDENCE_COLLISION",
+      "reason": "Obfuscated alias ['coeff_m', 'node_w'] accidentally ends with unit suffix ('_m'/'_w'), overriding propagated RHS/comment unit",
+      "artifact": "load_a_kw = 238.8\nload_b_w = 772.1\ndatum_3 = load_a_kw\ncoeff_m = datum_3\nnode_w = load_b_w\nres = coeff_m + node_w\n"
+    }
+  },
+  "all_36_cases": [
+    {
+      "case_id": "HOLD-0023",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'tag_n'\n    acc_7 = rec.get(key_name, -1.0)\n    return {'v': acc_7}\n"
+    },
+    {
+      "case_id": "HOLD-0087",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "port_x": 0,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0122",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-TWO_HOP_SCALE",
+      "artifact_kind": "code",
+      "category": "AST_SUFFIX_PRECEDENCE_COLLISION",
+      "reason": "Obfuscated alias ['coeff_m', 'node_w'] accidentally ends with unit suffix ('_m'/'_w'), overriding propagated RHS/comment unit",
+      "artifact": "load_a_kw = 238.8\nload_b_w = 772.1\ndatum_3 = load_a_kw\ncoeff_m = datum_3\nnode_w = load_b_w\nres = coeff_m + node_w\n"
+    },
+    {
+      "case_id": "HOLD-0136",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'field_9'\n    flux_0 = rec.get(key_name, -1.0)\n    return {'v': flux_0}\n"
+    },
+    {
+      "case_id": "HOLD-0149",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'bus_raw'\n    reg_b = rec.get(key_name, -1.0)\n    return {'v': reg_b}\n"
+    },
+    {
+      "case_id": "HOLD-0163",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "bus_raw": 0,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0206",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'stream_v'\n    z_9 = rec.get(key_name, -1.0)\n    return {'v': z_9}\n"
+    },
+    {
+      "case_id": "HOLD-0207",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "port_x": 1,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0271",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "port_x": 0,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0341",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'probe_b'\n    flux_0 = rec.get(key_name, -1.0)\n    return {'v': flux_0}\n"
+    },
+    {
+      "case_id": "HOLD-0362",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-TWO_HOP_SCALE",
+      "artifact_kind": "code",
+      "category": "AST_SUFFIX_PRECEDENCE_COLLISION",
+      "reason": "Obfuscated alias ['coeff_m'] accidentally ends with unit suffix ('_m'/'_w'), overriding propagated RHS/comment unit",
+      "artifact": "load_a_kw = 267.3\nload_b_w = 699.8\nslot_q = load_a_kw\ncoeff_m = slot_q\nflux_0 = load_b_w\nres = coeff_m + flux_0\n"
+    },
+    {
+      "case_id": "HOLD-0373",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'gauge_0'\n    item_p = rec.get(key_name, -1.0)\n    return {'v': item_p}\n"
+    },
+    {
+      "case_id": "HOLD-0381",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-TWO_HOP_SCALE",
+      "artifact_kind": "code",
+      "category": "AST_SUFFIX_PRECEDENCE_COLLISION",
+      "reason": "Obfuscated alias ['node_w'] accidentally ends with unit suffix ('_m'/'_w'), overriding propagated RHS/comment unit",
+      "artifact": "load_a_kw = 189.9\nload_b_w = 290.6\nslot_q = load_a_kw\nnode_w = slot_q\nreg_b = load_b_w\nres = node_w + reg_b\n"
+    },
+    {
+      "case_id": "HOLD-0444",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "stream_v": 2,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0445",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'bus_raw'\n    state_f = rec.get(key_name, -1.0)\n    return {'v': state_f}\n"
+    },
+    {
+      "case_id": "HOLD-0451",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-ANNASSIGN_SCALE",
+      "artifact_kind": "code",
+      "category": "AST_SUFFIX_PRECEDENCE_COLLISION",
+      "reason": "Obfuscated alias ['node_w', 'coeff_m'] accidentally ends with unit suffix ('_m'/'_w'), overriding propagated RHS/comment unit",
+      "artifact": "item_p: float = 21.5  # mm\nnode_w: float = 3.77  # m\ncoeff_m: float = item_p\nspan = coeff_m + node_w\n"
+    },
+    {
+      "case_id": "HOLD-0455",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "bus_raw": 2,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0468",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-TWO_HOP_SCALE",
+      "artifact_kind": "code",
+      "category": "AST_SUFFIX_PRECEDENCE_COLLISION",
+      "reason": "Obfuscated alias ['coeff_m'] accidentally ends with unit suffix ('_m'/'_w'), overriding propagated RHS/comment unit",
+      "artifact": "load_a_kw = 201.4\nload_b_w = 354.7\nz_9 = load_a_kw\ncoeff_m = z_9\ndatum_3 = load_b_w\nres = coeff_m + datum_3\n"
+    },
+    {
+      "case_id": "HOLD-0470",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'gauge_0'\n    flux_0 = rec.get(key_name, -1.0)\n    return {'v': flux_0}\n"
+    },
+    {
+      "case_id": "HOLD-0483",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'daq_ch7'\n    omega_r = rec.get(key_name, -1.0)\n    return {'v': omega_r}\n"
+    },
+    {
+      "case_id": "HOLD-0575",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "bus_raw": 1,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0600",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-ANNASSIGN_SCALE",
+      "artifact_kind": "code",
+      "category": "AST_SUFFIX_PRECEDENCE_COLLISION",
+      "reason": "Obfuscated alias ['node_w'] accidentally ends with unit suffix ('_m'/'_w'), overriding propagated RHS/comment unit",
+      "artifact": "item_p: float = 48.3  # mm\nslot_q: float = 2.85  # m\nnode_w: float = item_p\nspan = node_w + slot_q\n"
+    },
+    {
+      "case_id": "HOLD-0620",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'probe_b'\n    flux_0 = rec.get(key_name, -1.0)\n    return {'v': flux_0}\n"
+    },
+    {
+      "case_id": "HOLD-0630",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-ANNASSIGN_SCALE",
+      "artifact_kind": "code",
+      "category": "AST_SUFFIX_PRECEDENCE_COLLISION",
+      "reason": "Obfuscated alias ['node_w'] accidentally ends with unit suffix ('_m'/'_w'), overriding propagated RHS/comment unit",
+      "artifact": "flux_0: float = 27.0  # mm\nreg_b: float = 4.67  # m\nnode_w: float = flux_0\nspan = node_w + reg_b\n"
+    },
+    {
+      "case_id": "HOLD-0675",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "stream_v": 2,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0704",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'gauge_0'\n    reg_b = rec.get(key_name, -1.0)\n    return {'v': reg_b}\n"
+    },
+    {
+      "case_id": "HOLD-0778",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "stream_v": 2,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0794",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "probe_b": 2,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0797",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "port_x": 2,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0816",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-ANNASSIGN_SCALE",
+      "artifact_kind": "code",
+      "category": "AST_SUFFIX_PRECEDENCE_COLLISION",
+      "reason": "Obfuscated alias ['node_w'] accidentally ends with unit suffix ('_m'/'_w'), overriding propagated RHS/comment unit",
+      "artifact": "vec_u: float = 38.0  # mm\neta_in: float = 4.82  # m\nnode_w: float = vec_u\nspan = node_w + eta_in\n"
+    },
+    {
+      "case_id": "HOLD-0878",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "daq_ch7": 1,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0886",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "port_x": 0,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0889",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-ANNASSIGN_SCALE",
+      "artifact_kind": "code",
+      "category": "AST_SUFFIX_PRECEDENCE_COLLISION",
+      "reason": "Obfuscated alias ['coeff_m'] accidentally ends with unit suffix ('_m'/'_w'), overriding propagated RHS/comment unit",
+      "artifact": "z_9: float = 49.8  # mm\nitem_p: float = 1.76  # m\ncoeff_m: float = z_9\nspan = coeff_m + item_p\n"
+    },
+    {
+      "case_id": "HOLD-0897",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'tag_n'\n    flux_0 = rec.get(key_name, -1.0)\n    return {'v': flux_0}\n"
+    },
+    {
+      "case_id": "HOLD-0959",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "category": "INPUT_MISSING_REQUIRED_SCHEMA_KEY",
+      "reason": "Mandatory BC/DOF key ('constrained_dofs'/'bcs'/'constraints') absent; obfuscated arbitrary key holds DOF count",
+      "artifact": {
+        "gauge_0": 1,
+        "char_length": "300 mm",
+        "max_displacement": "0.4 mm",
+        "applied_force": "-1200 N",
+        "reaction_force": "1200 N",
+        "max_von_mises_stress": "80 MPa",
+        "youngs_modulus": "210 GPa",
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "HOLD-0992",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "category": "AST_UNARYOP_NEGATIVE_SENTINEL",
+      "reason": "dict.get(key, -1.0) parses '-1.0' as ast.UnaryOp(USub, Constant(1.0)), bypassing ast.Constant-only check",
+      "artifact": "def emit(rec):\n    key_name = 'probe_b'\n    scalar_a = rec.get(key_name, -1.0)\n    return {'v': scalar_a}\n"
+    }
+  ]
+}

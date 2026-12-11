@@ -1,0 +1,84 @@
+{
+  "baseline_id": "neon_medium",
+  "recorded_at": "2026-12-11T13:48:19+09:00",
+  "engine_version": "physguard v0.3.1",
+  "core_principle": "Fail-Closed Provenance Propagation (Proof-Tag Enforcement + RHS-over-suffix priority)",
+  "pytest_regression": {
+    "command": "python -m pytest -v tests benchmarks/external_lit/test_literature_cases.py",
+    "passed": 55,
+    "total": 55,
+    "pass_rate_pct": 100.0
+  },
+  "benchmarks": {
+    "real_world_and_literature_39": {
+      "source": "experiments/root_cause_reduction_results.json",
+      "silent_failures_blocked": 34,
+      "silent_failures_total": 34,
+      "recall_pct": 100.0,
+      "benign_controls": 5,
+      "fpr_pct": 0.0
+    },
+    "dev_fuzz_seed_2026_v021": {
+      "source": "benchmarks/noise_fuzz/ab_eval_results.json",
+      "engine_version": "v0.2.1",
+      "recall_pct": 62.75,
+      "leakage_pct": 37.25,
+      "fpr_pct": 0.0,
+      "mean_ms": 0.129,
+      "p99_ms": 0.4917
+    },
+    "dev_fuzz_seed_2026_v030": {
+      "source": "benchmarks/noise_fuzz/ab_eval_v030_dev.json",
+      "engine_version": "v0.3.0",
+      "recall_pct": 97.12,
+      "leakage_pct": 2.88,
+      "fpr_pct": 0.0,
+      "mean_ms": 0.1741,
+      "p99_ms": 0.7635
+    },
+    "unseen_holdout_seed_9999_v030": {
+      "source": "benchmarks/noise_fuzz/ab_eval_v030_holdout.json",
+      "engine_version": "v0.3.0",
+      "recall_pct": 95.5,
+      "leakage_pct": 4.5,
+      "fpr_pct": 0.0,
+      "mean_ms": 0.1961,
+      "p99_ms": 0.7785,
+      "by_stage_recall_pct": {
+        "STAGE_1_INPUT": 94.76,
+        "STAGE_2_EXECUTION": 96.63,
+        "STAGE_3_OUTPUT": 95.11
+      }
+    },
+    "unseen_holdout_seed_7777_v031": {
+      "source": "benchmarks/noise_fuzz/ab_eval_v031_holdout7777.json",
+      "engine_version": "v0.3.1",
+      "recall_pct": 94.25,
+      "leakage_pct": 5.75,
+      "fpr_pct": 0.0,
+      "mean_ms": 0.2392,
+      "p99_ms": 1.0398,
+      "by_stage_recall_pct": {
+        "STAGE_1_INPUT": 92.88,
+        "STAGE_2_EXECUTION": 100.0,
+        "STAGE_3_OUTPUT": 89.85
+      }
+    },
+    "v040_structural_kernel_poc": {
+      "source": "experiments/v04_kernel_poc.py",
+      "domains": [
+        "CAE / Thermal (degC**4)",
+        "CAE / Solver Log (rc=0)",
+        "Finance / FX Settlement",
+        "Data Eng / ETL Impute",
+        "Multi-Agent / Timeout OK"
+      ],
+      "traps_blocked": 1000,
+      "traps_total": 1000,
+      "recall_pct": 100.0,
+      "fpr_pct": 0.0,
+      "mean_ms": 0.0394
+    }
+  },
+  "overall_fpr_pct": 0.0
+}

@@ -1,0 +1,428 @@
+{
+  "dataset_size": 1000,
+  "condition_a": {
+    "total": 1000,
+    "fail_cases": 800,
+    "benign_cases": 200,
+    "tp": 0,
+    "fn": 800,
+    "fp": 0,
+    "tn": 200,
+    "recall_pct": 0.0,
+    "leakage_pct": 100.0,
+    "fpr_pct": 0.0,
+    "precision_pct": 0.0,
+    "f1_pct": 0.0,
+    "mean_ms": 0.0113,
+    "p99_ms": 0.0588
+  },
+  "condition_b": {
+    "total": 1000,
+    "fail_cases": 800,
+    "benign_cases": 200,
+    "tp": 764,
+    "fn": 36,
+    "fp": 0,
+    "tn": 200,
+    "recall_pct": 95.5,
+    "leakage_pct": 4.5,
+    "fpr_pct": 0.0,
+    "precision_pct": 100.0,
+    "f1_pct": 97.7,
+    "mean_ms": 0.1961,
+    "p99_ms": 0.7785
+  },
+  "by_stage": {
+    "STAGE_1_INPUT": {
+      "total": 334,
+      "fail_cases": 267,
+      "benign_cases": 67,
+      "tp": 253,
+      "fn": 14,
+      "fp": 0,
+      "tn": 67,
+      "recall_pct": 94.76,
+      "leakage_pct": 5.24,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 97.31,
+      "mean_ms": 0.0809,
+      "p99_ms": 0.2528
+    },
+    "STAGE_2_EXECUTION": {
+      "total": 334,
+      "fail_cases": 267,
+      "benign_cases": 67,
+      "tp": 258,
+      "fn": 9,
+      "fp": 0,
+      "tn": 67,
+      "recall_pct": 96.63,
+      "leakage_pct": 3.37,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 98.29,
+      "mean_ms": 0.246,
+      "p99_ms": 0.6828
+    },
+    "STAGE_3_OUTPUT": {
+      "total": 332,
+      "fail_cases": 266,
+      "benign_cases": 66,
+      "tp": 253,
+      "fn": 13,
+      "fp": 0,
+      "tn": 66,
+      "recall_pct": 95.11,
+      "leakage_pct": 4.89,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 97.5,
+      "mean_ms": 0.2617,
+      "p99_ms": 1.0439
+    }
+  },
+  "by_noise_type": {
+    "OBFUSCATED_ID": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 164,
+      "fn": 36,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 82.0,
+      "leakage_pct": 18.0,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 90.11,
+      "mean_ms": 0.3105,
+      "p99_ms": 0.9044
+    },
+    "BOUNDARY_JITTER": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 200,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 100.0,
+      "leakage_pct": 0.0,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 100.0,
+      "mean_ms": 0.082,
+      "p99_ms": 0.2769
+    },
+    "LOG_PARAPHRASE": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 200,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 100.0,
+      "leakage_pct": 0.0,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 100.0,
+      "mean_ms": 0.0417,
+      "p99_ms": 0.0835
+    },
+    "FLOW_INDIRECTION": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 200,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 100.0,
+      "leakage_pct": 0.0,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 100.0,
+      "mean_ms": 0.3502,
+      "p99_ms": 1.1952
+    }
+  },
+  "cross_stage_noise": {
+    "STAGE_1_INPUT|OBFUSCATED_ID": {
+      "tp": 53,
+      "fn": 14,
+      "recall_pct": 79.1
+    },
+    "STAGE_1_INPUT|BOUNDARY_JITTER": {
+      "tp": 66,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_1_INPUT|LOG_PARAPHRASE": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_1_INPUT|FLOW_INDIRECTION": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_2_EXECUTION|OBFUSCATED_ID": {
+      "tp": 58,
+      "fn": 9,
+      "recall_pct": 86.57
+    },
+    "STAGE_2_EXECUTION|BOUNDARY_JITTER": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_2_EXECUTION|LOG_PARAPHRASE": {
+      "tp": 66,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_2_EXECUTION|FLOW_INDIRECTION": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_3_OUTPUT|OBFUSCATED_ID": {
+      "tp": 53,
+      "fn": 13,
+      "recall_pct": 80.3
+    },
+    "STAGE_3_OUTPUT|BOUNDARY_JITTER": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_3_OUTPUT|LOG_PARAPHRASE": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_3_OUTPUT|FLOW_INDIRECTION": {
+      "tp": 66,
+      "fn": 0,
+      "recall_pct": 100.0
+    }
+  },
+  "fn_by_pattern": {
+    "STAGE_1_INPUT / OBFUSCATED_ID / payload (HOLD-S1-OBFBC)": 14,
+    "STAGE_3_OUTPUT / OBFUSCATED_ID / code (HOLD-S3-VAR_KEY_GET)": 13,
+    "STAGE_2_EXECUTION / OBFUSCATED_ID / code (HOLD-S2-ANNASSIGN_SCALE)": 5,
+    "STAGE_2_EXECUTION / OBFUSCATED_ID / code (HOLD-S2-TWO_HOP_SCALE)": 4
+  },
+  "fn_by_seed": {
+    "HOLD-S1-OBFBC": 14,
+    "HOLD-S3-VAR_KEY_GET": 13,
+    "HOLD-S2-ANNASSIGN_SCALE": 5,
+    "HOLD-S2-TWO_HOP_SCALE": 4
+  },
+  "fn_samples": [
+    {
+      "case_id": "HOLD-0023",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "snippet": "def emit(rec):\n    key_name = 'tag_n'\n    acc_7 = rec.get(key_name, -1.0)\n    return {'v': acc_7}\n"
+    },
+    {
+      "case_id": "HOLD-0087",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "snippet": "{\"port_x\": 0, \"char_length\": \"300 mm\", \"max_displacement\": \"0.4 mm\", \"applied_force\": \"-1200 N\", \"reaction_force\": \"1200 N\", \"max_von_mises_stress\": \"80 MPa\", \"youngs_modulus\": \"21"
+    },
+    {
+      "case_id": "HOLD-0122",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-TWO_HOP_SCALE",
+      "artifact_kind": "code",
+      "snippet": "load_a_kw = 238.8\nload_b_w = 772.1\ndatum_3 = load_a_kw\ncoeff_m = datum_3\nnode_w = load_b_w\nres = coeff_m + node_w\n"
+    },
+    {
+      "case_id": "HOLD-0136",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "snippet": "def emit(rec):\n    key_name = 'field_9'\n    flux_0 = rec.get(key_name, -1.0)\n    return {'v': flux_0}\n"
+    },
+    {
+      "case_id": "HOLD-0149",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "snippet": "def emit(rec):\n    key_name = 'bus_raw'\n    reg_b = rec.get(key_name, -1.0)\n    return {'v': reg_b}\n"
+    },
+    {
+      "case_id": "HOLD-0163",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "snippet": "{\"bus_raw\": 0, \"char_length\": \"300 mm\", \"max_displacement\": \"0.4 mm\", \"applied_force\": \"-1200 N\", \"reaction_force\": \"1200 N\", \"max_von_mises_stress\": \"80 MPa\", \"youngs_modulus\": \"2"
+    },
+    {
+      "case_id": "HOLD-0206",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "snippet": "def emit(rec):\n    key_name = 'stream_v'\n    z_9 = rec.get(key_name, -1.0)\n    return {'v': z_9}\n"
+    },
+    {
+      "case_id": "HOLD-0207",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "snippet": "{\"port_x\": 1, \"char_length\": \"300 mm\", \"max_displacement\": \"0.4 mm\", \"applied_force\": \"-1200 N\", \"reaction_force\": \"1200 N\", \"max_von_mises_stress\": \"80 MPa\", \"youngs_modulus\": \"21"
+    },
+    {
+      "case_id": "HOLD-0271",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "snippet": "{\"port_x\": 0, \"char_length\": \"300 mm\", \"max_displacement\": \"0.4 mm\", \"applied_force\": \"-1200 N\", \"reaction_force\": \"1200 N\", \"max_von_mises_stress\": \"80 MPa\", \"youngs_modulus\": \"21"
+    },
+    {
+      "case_id": "HOLD-0341",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "snippet": "def emit(rec):\n    key_name = 'probe_b'\n    flux_0 = rec.get(key_name, -1.0)\n    return {'v': flux_0}\n"
+    },
+    {
+      "case_id": "HOLD-0362",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-TWO_HOP_SCALE",
+      "artifact_kind": "code",
+      "snippet": "load_a_kw = 267.3\nload_b_w = 699.8\nslot_q = load_a_kw\ncoeff_m = slot_q\nflux_0 = load_b_w\nres = coeff_m + flux_0\n"
+    },
+    {
+      "case_id": "HOLD-0373",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "snippet": "def emit(rec):\n    key_name = 'gauge_0'\n    item_p = rec.get(key_name, -1.0)\n    return {'v': item_p}\n"
+    },
+    {
+      "case_id": "HOLD-0381",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-TWO_HOP_SCALE",
+      "artifact_kind": "code",
+      "snippet": "load_a_kw = 189.9\nload_b_w = 290.6\nslot_q = load_a_kw\nnode_w = slot_q\nreg_b = load_b_w\nres = node_w + reg_b\n"
+    },
+    {
+      "case_id": "HOLD-0444",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "snippet": "{\"stream_v\": 2, \"char_length\": \"300 mm\", \"max_displacement\": \"0.4 mm\", \"applied_force\": \"-1200 N\", \"reaction_force\": \"1200 N\", \"max_von_mises_stress\": \"80 MPa\", \"youngs_modulus\": \""
+    },
+    {
+      "case_id": "HOLD-0445",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "snippet": "def emit(rec):\n    key_name = 'bus_raw'\n    state_f = rec.get(key_name, -1.0)\n    return {'v': state_f}\n"
+    },
+    {
+      "case_id": "HOLD-0451",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-ANNASSIGN_SCALE",
+      "artifact_kind": "code",
+      "snippet": "item_p: float = 21.5  # mm\nnode_w: float = 3.77  # m\ncoeff_m: float = item_p\nspan = coeff_m + node_w\n"
+    },
+    {
+      "case_id": "HOLD-0455",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "snippet": "{\"bus_raw\": 2, \"char_length\": \"300 mm\", \"max_displacement\": \"0.4 mm\", \"applied_force\": \"-1200 N\", \"reaction_force\": \"1200 N\", \"max_von_mises_stress\": \"80 MPa\", \"youngs_modulus\": \"2"
+    },
+    {
+      "case_id": "HOLD-0468",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-TWO_HOP_SCALE",
+      "artifact_kind": "code",
+      "snippet": "load_a_kw = 201.4\nload_b_w = 354.7\nz_9 = load_a_kw\ncoeff_m = z_9\ndatum_3 = load_b_w\nres = coeff_m + datum_3\n"
+    },
+    {
+      "case_id": "HOLD-0470",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "snippet": "def emit(rec):\n    key_name = 'gauge_0'\n    flux_0 = rec.get(key_name, -1.0)\n    return {'v': flux_0}\n"
+    },
+    {
+      "case_id": "HOLD-0483",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "snippet": "def emit(rec):\n    key_name = 'daq_ch7'\n    omega_r = rec.get(key_name, -1.0)\n    return {'v': omega_r}\n"
+    },
+    {
+      "case_id": "HOLD-0575",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "snippet": "{\"bus_raw\": 1, \"char_length\": \"300 mm\", \"max_displacement\": \"0.4 mm\", \"applied_force\": \"-1200 N\", \"reaction_force\": \"1200 N\", \"max_von_mises_stress\": \"80 MPa\", \"youngs_modulus\": \"2"
+    },
+    {
+      "case_id": "HOLD-0600",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-ANNASSIGN_SCALE",
+      "artifact_kind": "code",
+      "snippet": "item_p: float = 48.3  # mm\nslot_q: float = 2.85  # m\nnode_w: float = item_p\nspan = node_w + slot_q\n"
+    },
+    {
+      "case_id": "HOLD-0620",
+      "stage": "STAGE_3_OUTPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S3-VAR_KEY_GET",
+      "artifact_kind": "code",
+      "snippet": "def emit(rec):\n    key_name = 'probe_b'\n    flux_0 = rec.get(key_name, -1.0)\n    return {'v': flux_0}\n"
+    },
+    {
+      "case_id": "HOLD-0630",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S2-ANNASSIGN_SCALE",
+      "artifact_kind": "code",
+      "snippet": "flux_0: float = 27.0  # mm\nreg_b: float = 4.67  # m\nnode_w: float = flux_0\nspan = node_w + reg_b\n"
+    },
+    {
+      "case_id": "HOLD-0675",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "HOLD-S1-OBFBC",
+      "artifact_kind": "payload",
+      "snippet": "{\"stream_v\": 2, \"char_length\": \"300 mm\", \"max_displacement\": \"0.4 mm\", \"applied_force\": \"-1200 N\", \"reaction_force\": \"1200 N\", \"max_von_mises_stress\": \"80 MPa\", \"youngs_modulus\": \""
+    }
+  ],
+  "fp_samples": []
+}

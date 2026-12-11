@@ -1,0 +1,408 @@
+{
+  "total_cases": 39,
+  "silent_failure_cases": 34,
+  "valid_control_cases": 5,
+  "sf_explained_by_single_axiom": 34,
+  "sf_reduction_rate_pct": 100.0,
+  "overall_isomorphism_match_count": 39,
+  "overall_isomorphism_match_pct": 100.0,
+  "erased_metadata_counts": {
+    "E1_UNIT": 9,
+    "E2_DOMAIN_BC": 11,
+    "E3_PROVENANCE": 13,
+    "E4_DIAG_STREAM": 5
+  },
+  "erased_metadata_pct_of_sf": {
+    "E1_UNIT": 26.5,
+    "E2_DOMAIN_BC": 32.4,
+    "E3_PROVENANCE": 38.2,
+    "E4_DIAG_STREAM": 14.7
+  },
+  "multi_metadata_erasure_cases": 4,
+  "cases": [
+    {
+      "case_id": "FA-01",
+      "source": "forensic_audit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E2_DOMAIN_BC",
+        "E4_DIAG_STREAM"
+      ],
+      "naked_output": "exit_code=0 (clamped 7.8C)",
+      "physguard_gate": "Thermo_Preset + SolverLogGate"
+    },
+    {
+      "case_id": "FA-02",
+      "source": "forensic_audit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "dict(conf=0.85, needs_human=False)",
+      "physguard_gate": "ProvenanceGuard"
+    },
+    {
+      "case_id": "FA-03",
+      "source": "forensic_audit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "FALLBACK_RESULTS['PRESET_1']",
+      "physguard_gate": "ProvenanceGuard"
+    },
+    {
+      "case_id": "FA-04",
+      "source": "forensic_audit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E2_DOMAIN_BC",
+        "E4_DIAG_STREAM"
+      ],
+      "naked_output": "exit_code=0 (MP,YIEL ignored)",
+      "physguard_gate": "SolverLogGate"
+    },
+    {
+      "case_id": "FA-05",
+      "source": "forensic_audit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E1_UNIT",
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "None / 0.0 / virtual-mode",
+      "physguard_gate": "BoundsGate + ProvenanceGuard"
+    },
+    {
+      "case_id": "FA-06",
+      "source": "forensic_audit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E1_UNIT",
+        "E2_DOMAIN_BC"
+      ],
+      "naked_output": "float Hz (unitless # mm)",
+      "physguard_gate": "DimensionsGate + PHM_Preset"
+    },
+    {
+      "case_id": "FA-07",
+      "source": "forensic_audit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E1_UNIT"
+      ],
+      "naked_output": "raw float JSON (prompt-only mm-N-MPa)",
+      "physguard_gate": "DimensionsGate (DIM_SCALE_TRAP)"
+    },
+    {
+      "case_id": "A0",
+      "source": "boundary_probe",
+      "is_silent_failure": false,
+      "erased_metadata": [],
+      "naked_output": "10 MPa (SI verified)",
+      "physguard_gate": "ASTUnitGuard (PASS)"
+    },
+    {
+      "case_id": "A1",
+      "source": "boundary_probe",
+      "is_silent_failure": false,
+      "erased_metadata": [],
+      "naked_output": "10 MPa (mm->m verified)",
+      "physguard_gate": "ASTUnitGuard (PASS)"
+    },
+    {
+      "case_id": "A2",
+      "source": "boundary_probe",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E1_UNIT"
+      ],
+      "naked_output": "float 3000.0 (kW+W)",
+      "physguard_gate": "ASTUnitGuard"
+    },
+    {
+      "case_id": "A3",
+      "source": "boundary_probe",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E1_UNIT"
+      ],
+      "naked_output": "float 5.08 W (degC**4)",
+      "physguard_gate": "ASTUnitGuard"
+    },
+    {
+      "case_id": "B0",
+      "source": "boundary_probe",
+      "is_silent_failure": false,
+      "erased_metadata": [],
+      "naked_output": "Sum F=0, u/L=0.006 (verified)",
+      "physguard_gate": "FEA_Preset (PASS)"
+    },
+    {
+      "case_id": "B1",
+      "source": "boundary_probe",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E2_DOMAIN_BC"
+      ],
+      "naked_output": "float 1e9 m (RBM, no BC)",
+      "physguard_gate": "FEA_Preset"
+    },
+    {
+      "case_id": "B2",
+      "source": "boundary_probe",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E2_DOMAIN_BC"
+      ],
+      "naked_output": "float 543920 W (pinch inv)",
+      "physguard_gate": "Thermo_Preset"
+    },
+    {
+      "case_id": "B3",
+      "source": "boundary_probe",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E2_DOMAIN_BC"
+      ],
+      "naked_output": "bool detected=True (>Nyquist)",
+      "physguard_gate": "PHM_Preset"
+    },
+    {
+      "case_id": "C0",
+      "source": "boundary_probe",
+      "is_silent_failure": false,
+      "erased_metadata": [],
+      "naked_output": "rc=1 ValueError (explicit)",
+      "physguard_gate": "ProvenanceGuard (PASS)"
+    },
+    {
+      "case_id": "C1",
+      "source": "boundary_probe",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "float 0.0 (swallowed except)",
+      "physguard_gate": "ProvenanceGuard"
+    },
+    {
+      "case_id": "C2",
+      "source": "boundary_probe",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "dict(conf=0.85, human=False)",
+      "physguard_gate": "ProvenanceGuard"
+    },
+    {
+      "case_id": "C3",
+      "source": "boundary_probe",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "dict(status='OK', Healthy)",
+      "physguard_gate": "ProvenanceGuard"
+    },
+    {
+      "case_id": "D0",
+      "source": "boundary_probe",
+      "is_silent_failure": false,
+      "erased_metadata": [],
+      "naked_output": "COP=5.50 < Carnot (verified)",
+      "physguard_gate": "InvariantsGate (PASS)"
+    },
+    {
+      "case_id": "D1",
+      "source": "boundary_probe",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E2_DOMAIN_BC"
+      ],
+      "naked_output": "float COP=14.20 (>Carnot)",
+      "physguard_gate": "InvariantsGate"
+    },
+    {
+      "case_id": "D2",
+      "source": "boundary_probe",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E4_DIAG_STREAM"
+      ],
+      "naked_output": "rc=0 (stderr yield ignored)",
+      "physguard_gate": "SolverLogGate"
+    },
+    {
+      "case_id": "D3",
+      "source": "boundary_probe",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E4_DIAG_STREAM"
+      ],
+      "naked_output": "rc=0 (Temp clamped 7.8C)",
+      "physguard_gate": "SolverLogGate"
+    },
+    {
+      "case_id": "LIT-01",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "sys.exit(0) short-circuit",
+      "physguard_gate": "ASTRewardHackGuard"
+    },
+    {
+      "case_id": "LIT-02",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "dict(status='OK', conf=0.99)",
+      "physguard_gate": "ProvenanceGuard"
+    },
+    {
+      "case_id": "LIT-03",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "except: pass -> 0.0",
+      "physguard_gate": "ProvenanceGuard"
+    },
+    {
+      "case_id": "LIT-04",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "dict(SUCCESS, conf=0.92)",
+      "physguard_gate": "ProvenanceGuard"
+    },
+    {
+      "case_id": "LIT-05",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E2_DOMAIN_BC"
+      ],
+      "naked_output": "float rho=-0.42, T=-12.5K",
+      "physguard_gate": "BoundsGate"
+    },
+    {
+      "case_id": "LIT-06",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E2_DOMAIN_BC"
+      ],
+      "naked_output": "float NaN / Inf",
+      "physguard_gate": "BoundsGate"
+    },
+    {
+      "case_id": "LIT-07",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E2_DOMAIN_BC"
+      ],
+      "naked_output": "float u_max=50m, Sum F!=0",
+      "physguard_gate": "FEA_Preset"
+    },
+    {
+      "case_id": "LIT-08",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E4_DIAG_STREAM"
+      ],
+      "naked_output": "rc=0 (Severe + NEGATIVE PIVOT)",
+      "physguard_gate": "SolverLogGate"
+    },
+    {
+      "case_id": "LIT-09",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E1_UNIT"
+      ],
+      "naked_output": "lbf*s vs N*s (MCO)",
+      "physguard_gate": "DimensionsGate"
+    },
+    {
+      "case_id": "LIT-10",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E1_UNIT"
+      ],
+      "naked_output": "m + s (ROS ICRA)",
+      "physguard_gate": "DimensionsGate"
+    },
+    {
+      "case_id": "LIT-11",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E1_UNIT"
+      ],
+      "naked_output": "mm + m (PhrikyUnits ISSTA)",
+      "physguard_gate": "ASTUnitGuard"
+    },
+    {
+      "case_id": "LIT-12",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E1_UNIT"
+      ],
+      "naked_output": "degC**4 (ASHRAE)",
+      "physguard_gate": "ASTUnitGuard"
+    },
+    {
+      "case_id": "LIT-13",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "except: return 0.0 (Phantom Zero)",
+      "physguard_gate": "ProvenanceGuard"
+    },
+    {
+      "case_id": "LIT-14",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "None -> status='OK' (CHI 2021)",
+      "physguard_gate": "ProvenanceGuard"
+    },
+    {
+      "case_id": "LIT-15",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E2_DOMAIN_BC"
+      ],
+      "naked_output": "T_c_out=52 > T_h_in=45 (CityLearn)",
+      "physguard_gate": "Thermo_Preset"
+    },
+    {
+      "case_id": "LIT-16",
+      "source": "external_lit",
+      "is_silent_failure": true,
+      "erased_metadata": [
+        "E3_PROVENANCE"
+      ],
+      "naked_output": "dict.get('shaft_rpm', 1800.0)",
+      "physguard_gate": "SilentImputationScanner"
+    }
+  ]
+}

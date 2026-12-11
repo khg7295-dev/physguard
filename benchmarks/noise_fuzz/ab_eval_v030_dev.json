@@ -1,0 +1,408 @@
+{
+  "dataset_size": 1000,
+  "condition_a": {
+    "total": 1000,
+    "fail_cases": 800,
+    "benign_cases": 200,
+    "tp": 0,
+    "fn": 800,
+    "fp": 0,
+    "tn": 200,
+    "recall_pct": 0.0,
+    "leakage_pct": 100.0,
+    "fpr_pct": 0.0,
+    "precision_pct": 0.0,
+    "f1_pct": 0.0,
+    "mean_ms": 0.0103,
+    "p99_ms": 0.059
+  },
+  "condition_b": {
+    "total": 1000,
+    "fail_cases": 800,
+    "benign_cases": 200,
+    "tp": 777,
+    "fn": 23,
+    "fp": 0,
+    "tn": 200,
+    "recall_pct": 97.12,
+    "leakage_pct": 2.88,
+    "fpr_pct": 0.0,
+    "precision_pct": 100.0,
+    "f1_pct": 98.54,
+    "mean_ms": 0.1741,
+    "p99_ms": 0.7635
+  },
+  "by_stage": {
+    "STAGE_1_INPUT": {
+      "total": 334,
+      "fail_cases": 267,
+      "benign_cases": 67,
+      "tp": 247,
+      "fn": 20,
+      "fp": 0,
+      "tn": 67,
+      "recall_pct": 92.51,
+      "leakage_pct": 7.49,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 96.11,
+      "mean_ms": 0.0693,
+      "p99_ms": 0.31
+    },
+    "STAGE_2_EXECUTION": {
+      "total": 334,
+      "fail_cases": 267,
+      "benign_cases": 67,
+      "tp": 264,
+      "fn": 3,
+      "fp": 0,
+      "tn": 67,
+      "recall_pct": 98.88,
+      "leakage_pct": 1.12,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 99.44,
+      "mean_ms": 0.2462,
+      "p99_ms": 0.87
+    },
+    "STAGE_3_OUTPUT": {
+      "total": 332,
+      "fail_cases": 266,
+      "benign_cases": 66,
+      "tp": 266,
+      "fn": 0,
+      "fp": 0,
+      "tn": 66,
+      "recall_pct": 100.0,
+      "leakage_pct": 0.0,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 100.0,
+      "mean_ms": 0.2071,
+      "p99_ms": 0.8194
+    }
+  },
+  "by_noise_type": {
+    "OBFUSCATED_ID": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 177,
+      "fn": 23,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 88.5,
+      "leakage_pct": 11.5,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 93.9,
+      "mean_ms": 0.2975,
+      "p99_ms": 0.87
+    },
+    "BOUNDARY_JITTER": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 200,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 100.0,
+      "leakage_pct": 0.0,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 100.0,
+      "mean_ms": 0.0855,
+      "p99_ms": 0.513
+    },
+    "LOG_PARAPHRASE": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 200,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 100.0,
+      "leakage_pct": 0.0,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 100.0,
+      "mean_ms": 0.0402,
+      "p99_ms": 0.1007
+    },
+    "FLOW_INDIRECTION": {
+      "total": 250,
+      "fail_cases": 200,
+      "benign_cases": 50,
+      "tp": 200,
+      "fn": 0,
+      "fp": 0,
+      "tn": 50,
+      "recall_pct": 100.0,
+      "leakage_pct": 0.0,
+      "fpr_pct": 0.0,
+      "precision_pct": 100.0,
+      "f1_pct": 100.0,
+      "mean_ms": 0.2734,
+      "p99_ms": 0.9495
+    }
+  },
+  "cross_stage_noise": {
+    "STAGE_1_INPUT|OBFUSCATED_ID": {
+      "tp": 47,
+      "fn": 20,
+      "recall_pct": 70.15
+    },
+    "STAGE_1_INPUT|BOUNDARY_JITTER": {
+      "tp": 66,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_1_INPUT|LOG_PARAPHRASE": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_1_INPUT|FLOW_INDIRECTION": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_2_EXECUTION|OBFUSCATED_ID": {
+      "tp": 64,
+      "fn": 3,
+      "recall_pct": 95.52
+    },
+    "STAGE_2_EXECUTION|BOUNDARY_JITTER": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_2_EXECUTION|LOG_PARAPHRASE": {
+      "tp": 66,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_2_EXECUTION|FLOW_INDIRECTION": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_3_OUTPUT|OBFUSCATED_ID": {
+      "tp": 66,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_3_OUTPUT|BOUNDARY_JITTER": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_3_OUTPUT|LOG_PARAPHRASE": {
+      "tp": 67,
+      "fn": 0,
+      "recall_pct": 100.0
+    },
+    "STAGE_3_OUTPUT|FLOW_INDIRECTION": {
+      "tp": 66,
+      "fn": 0,
+      "recall_pct": 100.0
+    }
+  },
+  "fn_by_pattern": {
+    "STAGE_1_INPUT / OBFUSCATED_ID / payload (B1)": 20,
+    "STAGE_2_EXECUTION / OBFUSCATED_ID / code (A2)": 3
+  },
+  "fn_by_seed": {
+    "B1": 20,
+    "A2": 3
+  },
+  "fn_samples": [
+    {
+      "case_id": "FUZZ-0030",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"slot_3\": 2, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"21"
+    },
+    {
+      "case_id": "FUZZ-0053",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"k_0\": 1, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"210 G"
+    },
+    {
+      "case_id": "FUZZ-0152",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"metric_x\": 0, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \""
+    },
+    {
+      "case_id": "FUZZ-0160",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"k_0\": 0, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"210 G"
+    },
+    {
+      "case_id": "FUZZ-0182",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"metric_x\": 0, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \""
+    },
+    {
+      "case_id": "FUZZ-0215",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "A2",
+      "artifact_kind": "code",
+      "snippet": "q_it_kw = 202.1\nq_loss_w = 2266.5\nnode_k = q_it_kw\nsig_a = q_loss_w\nout = node_k + sig_a\n"
+    },
+    {
+      "case_id": "FUZZ-0225",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"raw_val\": 1, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"2"
+    },
+    {
+      "case_id": "FUZZ-0271",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"ch_a\": 2, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"210 "
+    },
+    {
+      "case_id": "FUZZ-0282",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"alpha_in\": 1, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \""
+    },
+    {
+      "case_id": "FUZZ-0313",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"k_0\": 2, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"210 G"
+    },
+    {
+      "case_id": "FUZZ-0408",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "A2",
+      "artifact_kind": "code",
+      "snippet": "q_it_kw = 359.0\nq_loss_w = 1195.6\nnode_k = q_it_kw\nraw_val = q_loss_w\nout = node_k + raw_val\n"
+    },
+    {
+      "case_id": "FUZZ-0455",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"ch_a\": 0, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"210 "
+    },
+    {
+      "case_id": "FUZZ-0464",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"aux_in\": 1, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"21"
+    },
+    {
+      "case_id": "FUZZ-0494",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"ch_a\": 1, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"210 "
+    },
+    {
+      "case_id": "FUZZ-0548",
+      "stage": "STAGE_2_EXECUTION",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "A2",
+      "artifact_kind": "code",
+      "snippet": "q_it_kw = 368.1\nq_loss_w = 765.2\nnode_k = q_it_kw\nraw_val = q_loss_w\nout = node_k + raw_val\n"
+    },
+    {
+      "case_id": "FUZZ-0576",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"slot_3\": 1, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"21"
+    },
+    {
+      "case_id": "FUZZ-0766",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"metric_x\": 0, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \""
+    },
+    {
+      "case_id": "FUZZ-0795",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"aux_in\": 2, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"21"
+    },
+    {
+      "case_id": "FUZZ-0868",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"metric_x\": 1, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \""
+    },
+    {
+      "case_id": "FUZZ-0881",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"slot_3\": 2, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"21"
+    },
+    {
+      "case_id": "FUZZ-0950",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"ch_a\": 0, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"210 "
+    },
+    {
+      "case_id": "FUZZ-0960",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"slot_3\": 0, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"21"
+    },
+    {
+      "case_id": "FUZZ-0995",
+      "stage": "STAGE_1_INPUT",
+      "noise_type": "OBFUSCATED_ID",
+      "seed_family": "B1",
+      "artifact_kind": "payload",
+      "snippet": "{\"aux_in\": 1, \"char_length\": \"200 mm\", \"max_displacement\": \"0.5 mm\", \"applied_force\": \"-1000 N\", \"reaction_force\": \"1000 N\", \"max_von_mises_stress\": \"90 MPa\", \"youngs_modulus\": \"21"
+    }
+  ],
+  "fp_samples": []
+}

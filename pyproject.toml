@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physics-invariant-guard"
+version = "0.3.1"
+description = "Deterministic physics-invariant middleware to stop Exit Code 0 Silent Failures in industrial and engineering AI agents."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Physics Invariant Guard Contributors" },
+]
+keywords = ["ai-agents", "guardrails", "physics", "cae", "dimensional-analysis", "pydantic", "pint"]
+dependencies = [
+    "pydantic>=2.0",
+    "pint>=0.24",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+physguard-scan = "physguard.gates.provenance:cli_scan"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests", "benchmarks/external_lit"]
+addopts = "-ra"
