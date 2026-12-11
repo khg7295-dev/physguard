@@ -1,6 +1,6 @@
 # Proof-Tag Enforcement at Execution Boundaries: Eliminating Silent Failures in LLM-Driven Scientific and Engineering Pipelines
 
-**Hyungi Kim**
+**Hyeongi Kim**
 Department of Mechanical Engineering, Smart Manufacturing Convergence
 National Changwon University, Republic of Korea
 
