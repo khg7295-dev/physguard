@@ -28,6 +28,8 @@ Root-cause reduction over 1,634 silent failure cases (`docs/root_of_root_analysi
 | **R2. Decoupled Objective & Epistemic Blindness** *(목적 함수 분리)* | **61.3%** (1,002) | **Generator:** Optimizes syntax & `returncode == 0` instead of physical truth (`except: pass`, `.fillna(0)`, `sys.exit(0)`). |
 | **R3. Stateless Boundary & Implicit Trust** *(상태 비저장 경계 전이)* | **85.1%** (1,390) | **Amplifier:** Passes unverified outputs across stateless `Input → Execution → Output` pipes, promoting them to "verified truth". |
 
+![Root-of-Root Structural Defect Distribution (N = 1,634)](docs/figures/fig2_root_of_root_pareto.png)
+
 ### Single Axiom: 4-Tuple Proof Tag $\Pi(y) = \langle U, \Phi, P, D \rangle$
 
 Every boundary output $y$ must carry four deterministic proof tags—**Unit ($U$)**, **Domain ($\Phi$)**, **Provenance ($P$)**, and **DiagnosticClean ($D$)**. If any tag is missing or violated, `Exit Code 0` is invalidated (**Fail-Closed**).
@@ -58,6 +60,10 @@ flowchart LR
 | **`v0.4.0` Structural Kernel PoC** *(4 Domains, 2,000 runs)* | `v0.4.0-poc` | **100.00%** (1,000/1,000) | 0.00% | **0.00%** (0/1,000) | **0.04~0.05 ms** | `experiments/v04_kernel_poc.py` |
 
 - **`v0.4.0` Structural Kernel PoC** *(experimental; in `experiments/`, not yet packaged in `src/physguard/`)* directly eliminates R1–R3 by construction via three primitives: `ProofEnvelope` (R1 unit/datum sealing), `ContractCoupledExecutor` (R2 diagnostic stream coupling), and `StatefulProvenanceLedger` (R3 cross-boundary taint tracking) across CAE Thermal/Solver, Finance FX, Data Engineering ETL, and Multi-Agent Timeout domains.
+
+![Silent Failure Recall and Observed FPR by Execution Stage](docs/figures/fig1_detection_by_stage.png)
+
+![Verification Recall vs Runtime Latency Trade-Off (Log Scale)](docs/figures/fig3_latency_tradeoff.png)
 
 ### 3.2 Cross-Model Deterministic Gate Verification (`seed=202612`, 400 cases)
 
